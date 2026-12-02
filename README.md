@@ -21,6 +21,6 @@ Aplikasi manajemen post full-stack berbasis **Laravel REST API** (Sanctum Token 
 
 - [x] **Tahap 1**: Inisialisasi Monorepo (`/laravel`, `/nextjs`), konfigurasi MySQL, DaisyUI, dan GitHub Actions CI/CD
 - [x] **Tahap 2**: Backend Authentication API (`POST /api/register`, `POST /api/login`, `POST /api/logout`) & Feature Tests
-- [ ] **Tahap 3**: Backend Post CRUD API, Server-Side Pagination, Repository Pattern, Authorization Policy, Seeder & Feature Tests
+- [x] **Tahap 3**: Backend Post CRUD API, Server-Side Pagination, Repository Pattern, Authorization Policy, Seeder & Feature Tests
 - [ ] **Tahap 4**: Frontend Next.js App Router (SSR) & Antarmuka DaisyUI lengkap
 - [ ] **Tahap 5**: Konfigurasi Docker Compose Full-Stack & Dokumentasi Instalasi Lengkap
