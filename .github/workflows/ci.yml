@@ -102,7 +102,7 @@ jobs:
 
       - name: Run TypeScript type check
         working-directory: nextjs
-        run: npx tsc --noEmit
+        run: npm run typecheck
 
       - name: Build Next.js production bundle
         working-directory: nextjs
@@ -110,3 +110,14 @@ jobs:
           NEXT_PUBLIC_API_URL: http://localhost:8000/api
           API_INTERNAL_URL: http://127.0.0.1:8000/api
         run: npm run build
+
+  docker-compose:
+    name: Docker Compose — Validate Configuration
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate docker-compose.yml syntax
+        run: docker compose config -q

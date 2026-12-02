@@ -1,0 +1,66 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: garuda_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: garuda_posts
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "${DB_FORWARD_PORT:-3307}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  laravel:
+    build:
+      context: ./laravel
+      dockerfile: Dockerfile
+    container_name: garuda_laravel
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      APP_NAME: "Garuda Post API"
+      APP_ENV: local
+      APP_KEY: "base64:7R8vW9xY2zA1bC3dE4fG5hI6jK7lM8nO9pQ0rS1tU2v="
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:8000
+      FRONTEND_URL: http://localhost:3000
+      CORS_ALLOWED_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: garuda_posts
+      DB_USERNAME: root
+      DB_PASSWORD: root
+      SESSION_DRIVER: file
+      CACHE_STORE: file
+      QUEUE_CONNECTION: sync
+      AUTO_SEED: "true"
+    ports:
+      - "8000:8000"
+
+  nextjs:
+    build:
+      context: ./nextjs
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000/api
+    container_name: garuda_nextjs
+    restart: unless-stopped
+    depends_on:
+      - laravel
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000/api
+      API_INTERNAL_URL: http://laravel:8000/api
+    ports:
+      - "3000:3000"
+
+volumes:
+  mysql_data:
