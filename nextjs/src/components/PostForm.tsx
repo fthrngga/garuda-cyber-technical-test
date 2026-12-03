@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { createPostAction, updatePostAction } from "@/actions/posts";
 import type { ActionState } from "@/types/api";
 
@@ -25,13 +25,10 @@ export function PostForm({
 
   const [state, formAction, isPending] = useActionState<ActionState, FormData>(
     action,
-    {
-      values: {
-        title: initialTitle,
-        content: initialContent,
-      },
-    },
+    {},
   );
+  const [title, setTitle] = useState(initialTitle);
+  const [content, setContent] = useState(initialContent);
 
   const cancelHref =
     mode === "edit" && postId !== undefined ? `/posts/${postId}` : "/posts";
@@ -56,13 +53,14 @@ export function PostForm({
           </div>
         )}
 
-        <form action={formAction} className="space-y-4">
+        <form action={formAction} className="space-y-4" noValidate>
           <fieldset className="fieldset">
             <legend className="fieldset-legend">Judul Post</legend>
             <input
               type="text"
               name="title"
-              defaultValue={state.values?.title ?? initialTitle}
+              value={title}
+              onChange={(event) => setTitle(event.target.value)}
               placeholder="Minimal 3 karakter..."
               className={`input w-full ${state.fieldErrors?.title ? "input-error" : ""}`}
               required
@@ -81,17 +79,27 @@ export function PostForm({
             <textarea
               name="content"
               rows={8}
-              defaultValue={state.values?.content ?? initialContent}
+              value={content}
+              onChange={(event) => setContent(event.target.value)}
               placeholder="Tulis isi post secara lengkap (minimal 10 karakter)..."
               className={`textarea w-full leading-relaxed ${state.fieldErrors?.content ? "textarea-error" : ""}`}
               required
               minLength={10}
             />
-            {state.fieldErrors?.content && (
-              <p className="label text-error text-xs">
-                {state.fieldErrors.content[0]}
-              </p>
-            )}
+            <div className="flex items-center justify-between pt-1">
+              {state.fieldErrors?.content ? (
+                <p className="label text-error text-xs p-0">
+                  {state.fieldErrors.content[0]}
+                </p>
+              ) : (
+                <span className="text-xs text-base-content/50">
+                  Minimal 10 karakter
+                </span>
+              )}
+              <span className="text-xs text-base-content/50">
+                {content.trim().length} karakter
+              </span>
+            </div>
           </fieldset>
 
           <div className="flex items-center justify-end gap-2 pt-2">

@@ -9,6 +9,31 @@ interface PaginationProps {
   to: number | null;
 }
 
+function getVisiblePages(currentPage: number, lastPage: number): (number | "ellipsis")[] {
+  if (lastPage <= 7) {
+    return Array.from({ length: lastPage }, (_, index) => index + 1);
+  }
+
+  const pages: (number | "ellipsis")[] = [1];
+  const start = Math.max(2, currentPage - 1);
+  const end = Math.min(lastPage - 1, currentPage + 1);
+
+  if (start > 2) {
+    pages.push("ellipsis");
+  }
+
+  for (let p = start; p <= end; p += 1) {
+    pages.push(p);
+  }
+
+  if (end < lastPage - 1) {
+    pages.push("ellipsis");
+  }
+
+  pages.push(lastPage);
+  return pages;
+}
+
 export function Pagination({
   currentPage,
   lastPage,
@@ -17,7 +42,7 @@ export function Pagination({
   from,
   to,
 }: PaginationProps) {
-  const pages = Array.from({ length: lastPage }, (_, index) => index + 1);
+  const visiblePages = getVisiblePages(currentPage, lastPage);
 
   return (
     <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-base-300">
@@ -46,17 +71,28 @@ export function Pagination({
             </button>
           )}
 
-          {pages.map((page) => (
-            <Link
-              key={page}
-              href={`/posts?page=${page}&per_page=${perPage}`}
-              className={`join-item btn btn-sm ${
-                page === currentPage ? "btn-primary" : ""
-              }`}
-            >
-              {page}
-            </Link>
-          ))}
+          {visiblePages.map((item, idx) =>
+            item === "ellipsis" ? (
+              <button
+                key={`ellipsis-${idx}`}
+                type="button"
+                disabled
+                className="join-item btn btn-sm btn-disabled"
+              >
+                …
+              </button>
+            ) : (
+              <Link
+                key={item}
+                href={`/posts?page=${item}&per_page=${perPage}`}
+                className={`join-item btn btn-sm ${
+                  item === currentPage ? "btn-primary" : ""
+                }`}
+              >
+                {item}
+              </Link>
+            ),
+          )}
 
           {currentPage < lastPage ? (
             <Link

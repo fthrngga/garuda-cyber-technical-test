@@ -7,6 +7,7 @@ on:
       - develop
       - 'feat/**'
       - 'ops/**'
+      - 'fix/**'
   pull_request:
     branches:
       - main
@@ -32,7 +33,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup PHP 8.3
         uses: shivammathur/setup-php@v2
@@ -42,7 +43,7 @@ jobs:
           coverage: none
 
       - name: Cache Composer packages
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.composer/cache
           key: ${{ runner.os }}-composer-${{ hashFiles('laravel/composer.lock') }}
@@ -83,10 +84,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js 24
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: 'npm'
@@ -112,12 +113,47 @@ jobs:
         run: npm run build
 
   docker-compose:
-    name: Docker Compose — Validate Configuration
+    name: Docker Compose — Build & End-to-End Smoke Test
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Validate docker-compose.yml syntax
         run: docker compose config -q
+
+      - name: Build and boot full-stack containers
+        run: docker compose up -d --build
+
+      - name: Wait for Laravel API & Next.js frontend readiness
+        run: |
+          for i in $(seq 1 45); do
+            if curl -fsS http://127.0.0.1:8000/ >/dev/null && curl -fsS http://127.0.0.1:3000/login >/dev/null; then
+              echo "Both Laravel API and Next.js frontend are ready!"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Timed out waiting for services"
+          exit 1
+
+      - name: Run live E2E API smoke test against Docker stack
+        run: |
+          LOGIN_JSON=$(curl -fsS -X POST http://127.0.0.1:8000/api/login \
+            -H "Accept: application/json" \
+            -H "Content-Type: application/json" \
+            -d '{"email":"fathur@garudacyber.test","password":"password123"}')
+          TOKEN=$(echo "$LOGIN_JSON" | node -e "const d = JSON.parse(require('fs').readFileSync(0,'utf8')); if (!d.token) process.exit(1); console.log(d.token);")
+          POSTS_JSON=$(curl -fsS "http://127.0.0.1:8000/api/posts?page=1&per_page=10" \
+            -H "Accept: application/json" \
+            -H "Authorization: Bearer $TOKEN")
+          echo "$POSTS_JSON" | node -e "const d = JSON.parse(require('fs').readFileSync(0,'utf8')); if (d.meta.total !== 15 || d.data.length !== 10) { console.error(d); process.exit(1); } console.log('Docker E2E Verified: total=' + d.meta.total + ', page1=' + d.data.length);"
+
+      - name: Show container logs on failure
+        if: failure()
+        run: docker compose logs --tail=100
+
+      - name: Tear down containers
+        if: always()
+        run: docker compose down -v

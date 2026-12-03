@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { registerAction } from "@/actions/auth";
 import type { ActionState } from "@/types/api";
 
@@ -12,6 +12,8 @@ export function RegisterForm() {
     registerAction,
     initialState,
   );
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
 
   return (
     <div className="card bg-base-100 shadow-lg border border-base-300 w-full max-w-md">
@@ -38,7 +40,8 @@ export function RegisterForm() {
             <input
               type="text"
               name="name"
-              defaultValue={state.values?.name ?? ""}
+              value={name}
+              onChange={(event) => setName(event.target.value)}
               placeholder="Contoh: Fathur Rangga"
               className={`input w-full ${state.fieldErrors?.name ? "input-error" : ""}`}
               required
@@ -56,7 +59,8 @@ export function RegisterForm() {
             <input
               type="email"
               name="email"
-              defaultValue={state.values?.email ?? ""}
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
               placeholder="nama@email.com"
               className={`input w-full ${state.fieldErrors?.email ? "input-error" : ""}`}
               required

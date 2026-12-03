@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DeletePostModal } from "@/components/DeletePostModal";
+import { NoticeAlert } from "@/components/NoticeAlert";
 import { apiFetch, getCurrentUser } from "@/lib/api";
 import { formatDateTimeID, getInitials } from "@/lib/format";
 import type { SinglePostResponse } from "@/types/api";
@@ -63,9 +64,7 @@ export default async function PostDetailPage({
       </div>
 
       {sp.notice === "updated" && (
-        <div role="alert" className="alert alert-success alert-soft text-sm">
-          <span>Perubahan post berhasil disimpan.</span>
-        </div>
+        <NoticeAlert message="Perubahan post berhasil disimpan." />
       )}
 
       <article className="card bg-base-100 border border-base-300 shadow-sm">
