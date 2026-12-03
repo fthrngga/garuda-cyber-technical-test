@@ -26,7 +26,10 @@ export function Navbar({ user }: NavbarProps) {
             + Buat Post
           </Link>
 
-          <div className="hidden sm:flex items-center gap-2 px-2 py-1 rounded-box bg-base-200">
+          <div
+            className="flex items-center gap-2 px-2 py-1 rounded-box bg-base-200"
+            title={`${user.name} (${user.email})`}
+          >
             <div className="avatar avatar-placeholder">
               <div className="bg-neutral text-neutral-content w-8 rounded-full">
                 <span className="text-xs font-semibold">
@@ -34,7 +37,7 @@ export function Navbar({ user }: NavbarProps) {
                 </span>
               </div>
             </div>
-            <div className="leading-tight pr-1">
+            <div className="hidden sm:block leading-tight pr-1">
               <p className="text-xs font-semibold">{user.name}</p>
               <p className="text-[11px] text-base-content/60">{user.email}</p>
             </div>

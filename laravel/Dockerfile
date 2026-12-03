@@ -5,9 +5,7 @@ RUN apk add --no-cache \
     curl \
     git \
     unzip \
-    libxml2-dev \
-    oniguruma-dev \
-  && docker-php-ext-install pdo_mysql mbstring xml bcmath pcntl
+  && docker-php-ext-install pdo_mysql bcmath pcntl
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 

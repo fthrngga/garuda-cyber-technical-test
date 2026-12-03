@@ -21,4 +21,18 @@ class StorePostRequest extends FormRequest
             'content' => ['required', 'string', 'min:10'],
         ];
     }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'title.required' => 'Judul post wajib diisi.',
+            'title.min' => 'Judul post minimal 3 karakter.',
+            'title.max' => 'Judul post maksimal 255 karakter.',
+            'content.required' => 'Konten post wajib diisi.',
+            'content.min' => 'Konten post minimal 10 karakter.',
+        ];
+    }
 }

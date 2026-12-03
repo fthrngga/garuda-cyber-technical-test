@@ -59,7 +59,10 @@ class PostController extends Controller
 
         Gate::authorize('update', $post);
 
-        $validated = $request->validate(UpdatePostRequest::rulesArray());
+        $validated = $request->validate(
+            UpdatePostRequest::rulesArray(),
+            UpdatePostRequest::messagesArray(),
+        );
         $updated = $this->posts->update($post, $validated);
 
         return response()->json([

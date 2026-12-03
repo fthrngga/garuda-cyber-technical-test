@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useRef } from "react";
+import { useActionState, useState } from "react";
 import { loginAction } from "@/actions/auth";
 import type { ActionState } from "@/types/api";
 
@@ -12,16 +12,12 @@ export function LoginForm() {
     loginAction,
     initialState,
   );
-  const emailRef = useRef<HTMLInputElement>(null);
-  const passwordRef = useRef<HTMLInputElement>(null);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
-  function fillDemoAccount() {
-    if (emailRef.current) {
-      emailRef.current.value = "fathur@garudacyber.test";
-    }
-    if (passwordRef.current) {
-      passwordRef.current.value = "password123";
-    }
+  function fillDemoAccount(demoEmail: string) {
+    setEmail(demoEmail);
+    setPassword("password123");
   }
 
   return (
@@ -47,10 +43,10 @@ export function LoginForm() {
           <fieldset className="fieldset">
             <legend className="fieldset-legend">Email</legend>
             <input
-              ref={emailRef}
               type="email"
               name="email"
-              defaultValue={state.values?.email ?? ""}
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
               placeholder="nama@email.com"
               className={`input w-full ${state.fieldErrors?.email ? "input-error" : ""}`}
               required
@@ -66,9 +62,10 @@ export function LoginForm() {
           <fieldset className="fieldset">
             <legend className="fieldset-legend">Password</legend>
             <input
-              ref={passwordRef}
               type="password"
               name="password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
               placeholder="Masukkan password"
               className={`input w-full ${state.fieldErrors?.password ? "input-error" : ""}`}
               required
@@ -97,13 +94,22 @@ export function LoginForm() {
           Akun Demo Seeder
         </div>
 
-        <button
-          type="button"
-          onClick={fillDemoAccount}
-          className="btn btn-ghost btn-sm border border-base-300"
-        >
-          Isi Akun Demo (fathur@garudacyber.test)
-        </button>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button
+            type="button"
+            onClick={() => fillDemoAccount("fathur@garudacyber.test")}
+            className="btn btn-ghost btn-xs border border-base-300"
+          >
+            Demo 1 (Fathur)
+          </button>
+          <button
+            type="button"
+            onClick={() => fillDemoAccount("rekan@garudacyber.test")}
+            className="btn btn-ghost btn-xs border border-base-300"
+          >
+            Demo 2 (Rekan)
+          </button>
+        </div>
 
         <p className="text-center text-sm text-base-content/70">
           Belum punya akun?{" "}

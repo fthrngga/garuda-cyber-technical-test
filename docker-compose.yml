@@ -28,7 +28,7 @@ services:
     environment:
       APP_NAME: "Garuda Post API"
       APP_ENV: local
-      APP_KEY: "base64:7R8vW9xY2zA1bC3dE4fG5hI6jK7lM8nO9pQ0rS1tU2v="
+      APP_KEY: "base64:S8MSVEcRYUJGo7j639BocefDzowSPiwJQKBhhHRkhQw="
       APP_DEBUG: "true"
       APP_URL: http://localhost:8000
       FRONTEND_URL: http://localhost:3000

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { DeletePostModal } from "@/components/DeletePostModal";
+import { NoticeAlert } from "@/components/NoticeAlert";
 import { Pagination } from "@/components/Pagination";
 import { apiFetch, getCurrentUser } from "@/lib/api";
 import { formatDateTimeID } from "@/lib/format";
@@ -41,6 +43,10 @@ export default async function PostsPage({ searchParams }: PostsPageProps) {
     total: 0,
   };
 
+  if (postsResult.ok && meta.total > 0 && page > meta.last_page) {
+    redirect(`/posts?page=${meta.last_page}&per_page=${perPage}`);
+  }
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -79,15 +85,11 @@ export default async function PostsPage({ searchParams }: PostsPageProps) {
       </div>
 
       {sp.notice === "created" && (
-        <div role="alert" className="alert alert-success alert-soft text-sm">
-          <span>Post baru berhasil dibuat dan dipublikasikan.</span>
-        </div>
+        <NoticeAlert message="Post baru berhasil dibuat dan dipublikasikan." />
       )}
 
       {sp.notice === "deleted" && (
-        <div role="alert" className="alert alert-success alert-soft text-sm">
-          <span>Post berhasil dihapus.</span>
-        </div>
+        <NoticeAlert message="Post berhasil dihapus." />
       )}
 
       {!postsResult.ok && (
