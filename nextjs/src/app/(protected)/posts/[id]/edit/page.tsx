@@ -6,7 +6,7 @@ import { apiFetch, getCurrentUser } from "@/lib/api";
 import type { SinglePostResponse } from "@/types/api";
 
 export const metadata: Metadata = {
-  title: "Edit Post — Garuda Post Hub",
+  title: "Edit Post | Garuda Post Hub",
 };
 
 interface EditPostPageProps {
@@ -37,7 +37,7 @@ export default async function EditPostPage({ params }: EditPostPageProps) {
           <span>{result.message ?? "Gagal memuat data post."}</span>
         </div>
         <Link href="/posts" className="btn btn-outline btn-sm">
-          ← Kembali ke Daftar Post
+          Kembali ke Daftar Post
         </Link>
       </div>
     );
@@ -52,7 +52,7 @@ export default async function EditPostPage({ params }: EditPostPageProps) {
           <span className="badge badge-error badge-lg">403 Forbidden</span>
           <h1 className="text-2xl font-bold">Akses Ditolak</h1>
           <p className="text-sm text-base-content/70">
-            Anda hanya dapat mengedit post milik Anda sendiri.
+            Anda hanya bisa mengedit post milik sendiri.
           </p>
           <div className="card-actions pt-2">
             <Link

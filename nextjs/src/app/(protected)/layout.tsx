@@ -21,10 +21,7 @@ export default async function ProtectedLayout({
         {children}
       </main>
       <footer className="footer footer-center p-4 bg-base-100 border-t border-base-300 text-xs text-base-content/60">
-        <p>
-          Garuda Post Hub — Technical Test PT Garuda Cyber Indonesia (Laravel
-          Sanctum API + Next.js App Router + DaisyUI)
-        </p>
+        <p>Garuda Post Hub | Laravel API &amp; Next.js App Router</p>
       </footer>
     </div>
   );

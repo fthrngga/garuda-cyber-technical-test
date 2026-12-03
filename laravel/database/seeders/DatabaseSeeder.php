@@ -38,64 +38,64 @@ class DatabaseSeeder extends Seeder
 
         $samplePosts = [
             [
-                'title' => 'Arsitektur REST API Modular dengan Laravel dan Repository Pattern',
-                'content' => "Memisahkan lapisan akses data menggunakan Repository Pattern memudahkan pengujian unit, menjaga controller tetap ringkas, dan memastikan query Eloquent terkendali secara terpusat.\n\nDengan dependency injection lewat Service Provider, implementasi repository dapat ditukar atau diperluas tanpa mengubah kontrak di sisi controller.",
+                'title' => 'Memisahkan Query Database dengan Repository Pattern di Laravel',
+                'content' => "Memindahkan query Eloquent ke class repository membuat controller lebih rapi dan fokus menangani request serta response.\n\nDengan mendaftarkan interface di AppServiceProvider, implementasi query juga lebih mudah diubah atau diuji tanpa membongkar kode controller.",
             ],
             [
-                'title' => 'Keamanan Token-Based Authentication Menggunakan Laravel Sanctum',
-                'content' => "Laravel Sanctum menyediakan personal access token yang ringan dan aman untuk arsitektur backend-frontend terpisah seperti Laravel dan Next.js.\n\nSetiap permintaan ke endpoint terproteksi diverifikasi lewat header Authorization Bearer, dan token langsung dicabut saat pengguna melakukan Sign Out.",
+                'title' => 'Autentikasi Token di REST API Menggunakan Laravel Sanctum',
+                'content' => "Laravel Sanctum cocok untuk aplikasi yang backend dan frontend-nya dipisah seperti Laravel dan Next.js.\n\nSetiap request ke endpoint terproteksi cukup menyertakan header Authorization Bearer, dan saat user logout token aktifnya langsung dihapus dari tabel personal_access_tokens.",
             ],
             [
-                'title' => 'Server-Side Rendering pada Next.js App Router untuk Performa Optimal',
-                'content' => "Menggunakan Server Components di Next.js App Router membuat data pagination dimuat langsung dari server sebelum dikirim ke browser.\n\nHasilnya adalah waktu tampil awal yang lebih cepat, beban JavaScript klien yang lebih ringan, serta penanganan sesi autentikasi yang lebih aman.",
+                'title' => 'Menggunakan Server Components pada Next.js App Router',
+                'content' => "Dengan Server Components, halaman daftar post bisa mengambil data pagination langsung dari sisi server sebelum dikirim ke browser.\n\nCara ini membuat tampilan awal muncul lebih cepat dan ukuran JavaScript di browser tetap ringan.",
             ],
             [
-                'title' => 'Menerapkan Authorization Policy agar Data Antar Pengguna Tetap Aman',
-                'content' => "Validasi autentikasi saja tidak cukup untuk operasi ubah dan hapus data. Laravel Policy memastikan bahwa hanya pemilik sah sebuah post yang diizinkan melakukan PUT atau DELETE.\n\nJika pengguna lain mencoba memodifikasi post yang bukan miliknya, API secara konsisten mengembalikan status HTTP 403 Forbidden.",
+                'title' => 'Membatasi Akses Edit dan Hapus Data dengan Laravel Policy',
+                'content' => "Cek login saja belum cukup untuk endpoint ubah dan hapus data. Laravel Policy dipakai untuk memastikan hanya pemilik post yang boleh melakukan PUT atau DELETE.\n\nJika user lain mencoba mengubah post yang bukan miliknya, backend akan menolak permintaan tersebut dengan status 403 Forbidden.",
             ],
             [
-                'title' => 'Desain Antarmuka Bersih dan Konsisten Menggunakan DaisyUI',
-                'content' => "DaisyUI mempercepat pengembangan antarmuka berbasis Tailwind CSS dengan komponen siap pakai seperti navbar, card, badge, alert, modal, dan pagination join.\n\nKonsistensi tema dan tipografi membuat pengalaman pengguna tetap nyaman di layar desktop maupun perangkat mobile.",
+                'title' => 'Membangun Tampilan Antarmuka Cepat dengan DaisyUI',
+                'content' => "DaisyUI menyediakan komponen siap pakai di atas Tailwind CSS seperti navbar, card, badge, alert, modal, dan pagination.\n\nDengan komponen bawaan tersebut, tampilan aplikasi tetap bersih dan responsif tanpa perlu menulis CSS kustom yang panjang.",
             ],
             [
-                'title' => 'Optimasi Kueri Pagination Server-Side di MySQL 8',
-                'content' => "Pagination server-side mencegah aplikasi memuat ribuan baris sekaligus ke memori. Menambahkan composite index pada kolom created_at dan id mempercepat pengurutan halaman terbaru.\n\nEager loading relasi penulis juga menghilangkan masalah N+1 query pada daftar post.",
+                'title' => 'Pagination Server-Side dan Index Sederhana di MySQL',
+                'content' => "Pagination di sisi server mencegah backend mengambil seluruh isi tabel sekaligus ke memori. Menambahkan composite index pada kolom created_at dan id membantu proses pengurutan data terbaru.\n\nSelain itu, eager loading relasi user mencegah masalah N+1 query saat menampilkan daftar post.",
             ],
             [
-                'title' => 'Membangun Pipeline CI/CD Otomatis dengan GitHub Actions',
-                'content' => "Setiap push ke repository dapat langsung diverifikasi secara otomatis oleh GitHub Actions, mulai dari pemeriksaan gaya kode PSR-12 dengan Laravel Pint hingga eksekusi Feature Test menggunakan container MySQL 8.4.\n\nDi sisi frontend, ESLint, TypeScript type checking, dan production build Next.js memastikan tidak ada regresi sebelum kode dirilis.",
+                'title' => 'Menjalankan Test Otomatis Setiap Push dengan GitHub Actions',
+                'content' => "GitHub Actions membantu mengecek kode secara otomatis tiap kali ada perubahan di repository, mulai dari cek format PSR-12 dengan Laravel Pint sampai menjalankan PHPUnit terhadap database MySQL.\n\nDi sisi frontend, ESLint, pengecekan TypeScript, dan build Next.js juga dijalankan otomatis untuk menangkap error lebih awal.",
             ],
             [
-                'title' => 'Konvensi HTTP Status Code pada RESTful API Modern',
-                'content' => 'Menggunakan kode status HTTP yang akurat — 200 untuk operasi sukses, 201 saat resource dibuat, 401 untuk belum terautentikasi, 403 untuk akses ditolak, 404 saat data tidak ditemukan, dan 422 untuk kegagalan validasi — memudahkan integrasi lintas tim frontend maupun mobile.',
+                'title' => 'Penggunaan HTTP Status Code pada REST API',
+                'content' => 'Pemilihan status code yang tepat seperti 200 untuk sukses, 201 saat data baru dibuat, 401 saat belum login, 403 saat akses ditolak, 404 jika data tidak ditemukan, dan 422 saat validasi gagal membuat API lebih mudah dipahami oleh tim frontend maupun mobile.',
             ],
             [
-                'title' => 'Orkestrasi Full-Stack Lokal dengan Docker Compose',
-                'content' => "Docker Compose memungkinkan tim menjalankan MySQL, Laravel API, dan Next.js App Router secara bersamaan hanya dengan satu perintah.\n\nHealthcheck database memastikan migrasi Laravel baru berjalan setelah layanan MySQL benar-benar siap menerima koneksi.",
+                'title' => 'Menjalankan Backend, Frontend, dan MySQL dengan Docker Compose',
+                'content' => "Dengan Docker Compose, layanan MySQL, Laravel API, dan Next.js bisa dijalankan bersamaan cukup lewat satu perintah.\n\nHealthcheck pada container MySQL memastikan migrasi database baru berjalan setelah MySQL benar-benar siap menerima koneksi.",
             ],
             [
-                'title' => 'Strategi Validasi Input yang Terstruktur dengan FormRequest',
-                'content' => "Memindahkan aturan validasi ke kelas FormRequest khusus menjaga controller tetap bersih dan mudah dibaca.\n\nSaat validasi gagal, Laravel secara otomatis mengembalikan respons JSON 422 terstruktur yang dapat langsung dipetakan ke pesan error per kolom pada form Next.js.",
+                'title' => 'Validasi Input Terpisah Menggunakan FormRequest',
+                'content' => "Menaruh aturan validasi di class FormRequest membuat controller tidak penuh dengan blok validasi.\n\nSaat input tidak sesuai aturan, Laravel otomatis mengembalikan response JSON 422 yang langsung bisa ditampilkan di bawah masing-masing input pada form Next.js.",
             ],
             [
-                'title' => 'Mengelola Sesi Token Secara Aman dengan httpOnly Cookie',
-                'content' => "Menyimpan token akses di httpOnly cookie pada sisi server Next.js mengurangi risiko pencurian token melalui serangan XSS dibandingkan penyimpanan di localStorage.\n\nCookie dikirim otomatis saat Server Actions atau Server Components memanggil Laravel REST API.",
+                'title' => 'Menyimpan Token Login di Cookie httpOnly',
+                'content' => "Menyimpan token akses di cookie httpOnly lewat Server Actions lebih aman dibanding localStorage karena tidak bisa dibaca lewat script di browser.\n\nCookie juga terbaca otomatis oleh Server Components saat Next.js melakukan render di sisi server.",
             ],
             [
-                'title' => 'Standar Kode PSR-12 dan Otomatisasi Formatting di Tim Engineering',
-                'content' => "Menjaga konsistensi gaya penulisan kode PHP di dalam tim menjadi jauh lebih mudah ketika Laravel Pint diintegrasikan ke alur pengembangan dan pipeline CI.\n\nCode review bisa berfokus pada logika bisnis dan arsitektur, bukan perdebatan spasi atau kurung kurawal.",
+                'title' => 'Menjaga Konsistensi Gaya Kode PHP dengan Laravel Pint',
+                'content' => "Laravel Pint memudahkan tim menjaga format kode PHP sesuai standar PSR-12 tanpa harus merapikannya secara manual satu per satu.\n\nSaat code review, tim bisa fokus ke alur logika dan potensi bug daripada format penulisan.",
             ],
             [
-                'title' => 'Pola Feature Branch dan Conventional Commits pada Git',
-                'content' => 'Mengembangkan tiap fitur di branch terpisah seperti feat/laravel-auth dan feat/laravel-posts-crud lalu menggabungkannya dengan merge commit yang rapi memudahkan pelacakan riwayat perubahan serta rollback bila dibutuhkan.',
+                'title' => 'Membiasakan Feature Branch dan Pesan Commit yang Jelas',
+                'content' => "Mengerjakan fitur di branch terpisah sebelum digabung ke main membuat riwayat perubahan lebih mudah dibaca.\n\nJika sewaktu-waktu ada masalah, perubahan fitur tertentu juga jauh lebih mudah dilacak.",
             ],
             [
-                'title' => 'Menulis Feature Test End-to-End untuk Endpoint API',
-                'content' => "Feature test yang mencakup skenario sukses maupun skenario gagal (401, 403, 404, 422) memberi kepercayaan diri tinggi saat melakukan refactoring.\n\nDengan trait RefreshDatabase, setiap kasus uji berjalan terisolasi dan deterministik.",
+                'title' => 'Pentingnya Feature Test untuk Endpoint CRUD',
+                'content' => "Menulis feature test yang mencakup skenario berhasil maupun gagal (401, 403, 404, 422) sangat membantu saat melakukan refactoring.\n\nDengan trait RefreshDatabase, setiap test berjalan pada kondisi tabel yang bersih sehingga hasilnya selalu konsisten.",
             ],
             [
-                'title' => 'Dokumentasi Teknis yang Ramah Pengembang Baru',
-                'content' => 'README yang memuat prasyarat lingkungan, langkah instalasi manual, opsi Docker Compose, akun demo, serta daftar kontrak endpoint API membantu anggota tim maupun penilai menjalankan aplikasi dalam hitungan menit.',
+                'title' => 'Menyusun README yang Ringkas dan Jelas untuk Tim',
+                'content' => 'README yang mencantumkan prasyarat, cara instalasi manual, opsi Docker Compose, akun demo, serta daftar endpoint API membantu rekan tim menjalankan proyek di perangkat masing-masing dalam waktu singkat.',
             ],
         ];
 

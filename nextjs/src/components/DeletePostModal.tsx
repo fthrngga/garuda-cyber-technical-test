@@ -56,11 +56,11 @@ export function DeletePostModal({
         <div className="modal-box space-y-4">
           <h3 className="font-bold text-lg">Konfirmasi Hapus Post</h3>
           <p className="text-sm text-base-content/80">
-            Apakah Anda yakin ingin menghapus post{" "}
+            Yakin ingin menghapus post{" "}
             <span className="font-semibold text-base-content">
-              &ldquo;{postTitle}&rdquo;
+              &quot;{postTitle}&quot;
             </span>
-            ? Tindakan ini tidak dapat dibatalkan.
+            ? Data yang dihapus tidak bisa dikembalikan.
           </p>
 
           {error && (

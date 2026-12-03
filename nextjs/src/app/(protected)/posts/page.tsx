@@ -9,7 +9,7 @@ import { formatDateTimeID } from "@/lib/format";
 import type { PaginatedPostsResponse } from "@/types/api";
 
 export const metadata: Metadata = {
-  title: "Daftar Post — Garuda Post Hub",
+  title: "Daftar Post | Garuda Post Hub",
 };
 
 interface PostsPageProps {
@@ -53,8 +53,7 @@ export default async function PostsPage({ searchParams }: PostsPageProps) {
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold">Semua Post</h1>
           <p className="text-sm text-base-content/70 mt-1">
-            Jelajahi artikel terbaru dari seluruh pengguna atau kelola post
-            milik Anda.
+            Daftar post terbaru dari semua pengguna.
           </p>
         </div>
 
@@ -85,7 +84,7 @@ export default async function PostsPage({ searchParams }: PostsPageProps) {
       </div>
 
       {sp.notice === "created" && (
-        <NoticeAlert message="Post baru berhasil dibuat dan dipublikasikan." />
+        <NoticeAlert message="Post berhasil dibuat." />
       )}
 
       {sp.notice === "deleted" && (
@@ -105,8 +104,7 @@ export default async function PostsPage({ searchParams }: PostsPageProps) {
           <div className="card-body items-center text-center py-12 gap-3">
             <h2 className="card-title">Belum Ada Post</h2>
             <p className="text-sm text-base-content/70 max-w-md">
-              Belum ada post yang dipublikasikan pada halaman ini. Mulai buat
-              post pertama Anda sekarang.
+              Belum ada post. Silakan buat post baru.
             </p>
             <Link href="/posts/create" className="btn btn-primary btn-sm mt-2">
               + Buat Post Pertama
@@ -166,7 +164,7 @@ export default async function PostsPage({ searchParams }: PostsPageProps) {
                       href={`/posts/${post.id}`}
                       className="btn btn-ghost btn-sm text-primary px-2"
                     >
-                      Lihat Detail →
+                      Lihat Detail
                     </Link>
 
                     {isOwner && (

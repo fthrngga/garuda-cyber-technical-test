@@ -8,7 +8,7 @@ import { formatDateTimeID, getInitials } from "@/lib/format";
 import type { SinglePostResponse } from "@/types/api";
 
 export const metadata: Metadata = {
-  title: "Detail Post — Garuda Post Hub",
+  title: "Detail Post | Garuda Post Hub",
 };
 
 interface PostDetailPageProps {
@@ -43,7 +43,7 @@ export default async function PostDetailPage({
           <span>{result.message ?? "Gagal memuat detail post."}</span>
         </div>
         <Link href="/posts" className="btn btn-outline btn-sm">
-          ← Kembali ke Daftar Post
+          Kembali ke Daftar Post
         </Link>
       </div>
     );
@@ -64,7 +64,7 @@ export default async function PostDetailPage({
       </div>
 
       {sp.notice === "updated" && (
-        <NoticeAlert message="Perubahan post berhasil disimpan." />
+        <NoticeAlert message="Post berhasil diperbarui." />
       )}
 
       <article className="card bg-base-100 border border-base-300 shadow-sm">
@@ -91,9 +91,9 @@ export default async function PostDetailPage({
                     )}
                   </div>
                   <p className="text-xs text-base-content/60">
-                    Dipublikasikan {formatDateTimeID(post.created_at)}
+                    Dibuat {formatDateTimeID(post.created_at)}
                     {post.updated_at !== post.created_at
-                      ? ` • Diperbarui ${formatDateTimeID(post.updated_at)}`
+                      ? ` | Diperbarui ${formatDateTimeID(post.updated_at)}`
                       : ""}
                   </p>
                 </div>
@@ -123,7 +123,7 @@ export default async function PostDetailPage({
 
           <div className="pt-4 border-t border-base-200 flex items-center justify-between">
             <Link href="/posts" className="btn btn-ghost btn-sm">
-              ← Kembali ke Semua Post
+              Kembali ke Daftar Post
             </Link>
             <span className="text-xs text-base-content/50">
               ID Post #{post.id}

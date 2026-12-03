@@ -42,8 +42,8 @@ export function PostForm({
           </h1>
           <p className="text-sm text-base-content/70">
             {mode === "edit"
-              ? "Perbarui judul atau isi artikel Anda."
-              : "Tulis judul dan konten post baru untuk dipublikasikan."}
+              ? "Ubah judul atau isi post."
+              : "Isi judul dan konten untuk membuat post baru."}
           </p>
         </div>
 
@@ -81,7 +81,7 @@ export function PostForm({
               rows={8}
               value={content}
               onChange={(event) => setContent(event.target.value)}
-              placeholder="Tulis isi post secara lengkap (minimal 10 karakter)..."
+              placeholder="Tulis isi post (minimal 10 karakter)..."
               className={`textarea w-full leading-relaxed ${state.fieldErrors?.content ? "textarea-error" : ""}`}
               required
               minLength={10}
@@ -118,7 +118,7 @@ export function PostForm({
                 ? "Menyimpan..."
                 : mode === "edit"
                   ? "Simpan Perubahan"
-                  : "Publikasikan Post"}
+                  : "Simpan Post"}
             </button>
           </div>
         </form>
