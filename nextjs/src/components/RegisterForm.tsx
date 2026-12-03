@@ -19,12 +19,10 @@ export function RegisterForm() {
     <div className="card bg-base-100 shadow-lg border border-base-300 w-full max-w-md">
       <div className="card-body gap-4">
         <div className="text-center space-y-1">
-          <div className="badge badge-primary badge-outline">
-            PT Garuda Cyber Indonesia
-          </div>
+          <div className="badge badge-primary badge-outline">Garuda Post Hub</div>
           <h1 className="text-2xl font-bold">Sign Up</h1>
           <p className="text-sm text-base-content/70">
-            Buat akun baru untuk mulai menulis dan mengelola post.
+            Buat akun baru untuk mulai menulis post.
           </p>
         </div>
 

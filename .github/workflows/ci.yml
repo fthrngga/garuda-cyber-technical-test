@@ -14,7 +14,7 @@ on:
 
 jobs:
   backend-laravel:
-    name: Laravel API — PSR-12 Pint & PHPUnit (MySQL 8.4)
+    name: Laravel API (Pint & PHPUnit - MySQL 8.4)
     runs-on: ubuntu-latest
 
     services:
@@ -79,7 +79,7 @@ jobs:
           php artisan test
 
   frontend-nextjs:
-    name: Next.js App Router — Lint, Typecheck & Build
+    name: Next.js App Router (Lint, Typecheck & Build)
     runs-on: ubuntu-latest
 
     steps:
@@ -113,7 +113,7 @@ jobs:
         run: npm run build
 
   docker-compose:
-    name: Docker Compose — Build & End-to-End Smoke Test
+    name: Docker Compose (Build & Smoke Test)
     runs-on: ubuntu-latest
 
     steps:

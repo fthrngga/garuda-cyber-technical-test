@@ -7,7 +7,7 @@ export default function PostNotFound() {
         <span className="badge badge-error badge-lg">404</span>
         <h1 className="text-2xl font-bold">Post Tidak Ditemukan</h1>
         <p className="text-sm text-base-content/70">
-          Post yang Anda cari tidak tersedia atau telah dihapus oleh penulisnya.
+          Post yang dicari tidak ada atau sudah dihapus.
         </p>
         <div className="card-actions pt-2">
           <Link href="/posts" className="btn btn-primary btn-sm">

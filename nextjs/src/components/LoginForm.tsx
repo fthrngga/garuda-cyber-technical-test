@@ -24,12 +24,10 @@ export function LoginForm() {
     <div className="card bg-base-100 shadow-lg border border-base-300 w-full max-w-md">
       <div className="card-body gap-4">
         <div className="text-center space-y-1">
-          <div className="badge badge-primary badge-outline">
-            PT Garuda Cyber Indonesia
-          </div>
+          <div className="badge badge-primary badge-outline">Garuda Post Hub</div>
           <h1 className="text-2xl font-bold">Sign In</h1>
           <p className="text-sm text-base-content/70">
-            Masuk untuk mengelola dan membaca post.
+            Masuk ke akun Anda.
           </p>
         </div>
 
@@ -91,7 +89,7 @@ export function LoginForm() {
         </form>
 
         <div className="divider text-xs text-base-content/50 my-0">
-          Akun Demo Seeder
+          Akun Demo
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">

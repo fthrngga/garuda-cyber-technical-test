@@ -48,8 +48,8 @@ export function Pagination({
     <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-base-300">
       <p className="text-sm text-base-content/70">
         {total > 0 && from !== null && to !== null
-          ? `Menampilkan ${from}–${to} dari ${total} post (Halaman ${currentPage} dari ${lastPage})`
-          : "Belum ada post yang tersedia"}
+          ? `Menampilkan ${from}-${to} dari ${total} post (Halaman ${currentPage} dari ${lastPage})`
+          : "Belum ada post"}
       </p>
 
       {lastPage > 1 && (
@@ -59,7 +59,7 @@ export function Pagination({
               href={`/posts?page=${currentPage - 1}&per_page=${perPage}`}
               className="join-item btn btn-sm"
             >
-              « Sebelumnya
+              Sebelumnya
             </Link>
           ) : (
             <button
@@ -67,7 +67,7 @@ export function Pagination({
               disabled
               className="join-item btn btn-sm btn-disabled"
             >
-              « Sebelumnya
+              Sebelumnya
             </button>
           )}
 
@@ -79,7 +79,7 @@ export function Pagination({
                 disabled
                 className="join-item btn btn-sm btn-disabled"
               >
-                …
+                ...
               </button>
             ) : (
               <Link
@@ -99,7 +99,7 @@ export function Pagination({
               href={`/posts?page=${currentPage + 1}&per_page=${perPage}`}
               className="join-item btn btn-sm"
             >
-              Berikutnya »
+              Berikutnya
             </Link>
           ) : (
             <button
@@ -107,7 +107,7 @@ export function Pagination({
               disabled
               className="join-item btn btn-sm btn-disabled"
             >
-              Berikutnya »
+              Berikutnya
             </button>
           )}
         </div>

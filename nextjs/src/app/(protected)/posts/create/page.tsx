@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PostForm } from "@/components/PostForm";
 
 export const metadata: Metadata = {
-  title: "Buat Post Baru — Garuda Post Hub",
+  title: "Buat Post Baru | Garuda Post Hub",
 };
 
 export default function CreatePostPage() {
